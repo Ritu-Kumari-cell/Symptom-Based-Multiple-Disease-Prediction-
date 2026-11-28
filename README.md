@@ -1,154 +1,151 @@
+# Symptom-Based Multiple Disease Prediction Using Machine Learning
 
-Symptom-Based Multiple Disease Prediction Using Machine Learning
-A research-oriented web application that uses machine-learning models to
-generate preliminary disease predictions from user-reported
-symptoms. The application supports both manual symptom selection and
-natural-language symptom descriptions through a Streamlit interface.
-Important: This project is an academic prototype, not a medical
-diagnostic system. Its predictions are not a substitute for assessment
-by a qualified healthcare professional. Do not use it to make medical
-decisions.
+A machine-learning-based web application that predicts possible diseases based on user-reported symptoms. The application supports both manual symptom selection and natural-language symptom descriptions through an interactive Streamlit interface.
 
-Overview
-The project combines natural-language symptom processing, feature
-engineering, and multiple machine-learning classifiers in one web-based
-workflow. It is designed to demonstrate how structured and free-text
-symptom inputs can be normalized and used for preliminary prediction.
-Features
-- Two input methods: Enter symptoms in natural language or select
-  symptoms manually.
-- Symptom extraction: Recognizes supported symptom phrases and
-  aliases.
-- Normalization: Converts recognized symptom expressions into a
-  consistent representation.
-- Negation handling: Includes rule-based handling for expressions
-  such as "no", "not", and "without".
-- Multi-hot encoding: Converts symptoms into feature vectors
-  aligned with the trained models.
-- Four-model comparison: Uses Random Forest, XGBoost, K-Nearest
-  Neighbors (KNN), and Decision Tree classifiers.
-- Disease information: Presents general disease descriptions
-  alongside prediction output.
-- Safety-oriented guidance: Provides red-flag guidance for
-  selected serious symptoms.
-How It Works
-1. Symptom input: The user enters a symptom description or selects
-   symptoms manually.
-2. NLP processing: The application identifies recognized symptom
-   phrases, applies aliases, handles supported negation patterns, and
-   normalizes the extracted terms.
-3. Feature engineering: The normalized symptoms are converted into
-   a multi-hot feature vector matching the model's training features.
-4. Model inference: The feature vector is passed to the trained
-   classifiers.
-5. Prediction presentation: The application presents preliminary
-   model output, general disease information, and relevant safety
-   guidance.
-Machine-Learning Models
-The project compares four classifiers:
-  Model                               Description
-  Random Forest                       Ensemble classifier based on
-multiple decision trees
+> **Disclaimer:** This project is developed for academic and educational purposes only. It is not a medical diagnostic tool and should not replace professional medical advice.
 
-  XGBoost                             Gradient-boosted tree classifier
+## 🚀 Features
 
-  K-Nearest Neighbors (KNN)           Classifier based on nearby training
-examples
-Decision Tree                       Tree-based classification model
-The training workflow described in the project report uses a stratified
-train/test split and five-fold stratified cross-validation. Evaluation
-measures include accuracy, precision, recall, and F1-score.
-Technology Stack
-- Language: Python
-- Web application: Streamlit
-- Data processing: Pandas, NumPy
-- Machine learning: Scikit-learn, XGBoost
-- Model/artifact serialization: Joblib
-- Visualization: Plotly, Matplotlib
-- NLP: Rule-based phrase aliases, symptom extraction, and
-  normalization
-Dataset Format
-The training dataset is described as a CSV file containing:
-- A Disease target column.
-- Symptom fields such as Symptom_1 through Symptom_17.
-The training pipeline validates the disease target and symptom columns,
-normalizes symptom values, and encodes disease labels. The application
-also uses a separate disease-description resource for displaying general
-information.
+- **Natural Language Symptom Input:** Enter symptoms using everyday language.
+- **Manual Symptom Selection:** Select symptoms from the available list.
+- **NLP-Based Processing:** Extracts and normalizes recognized symptom phrases.
+- **Symptom Normalization:** Converts different expressions into a consistent symptom format.
+- **Multi-Hot Encoding:** Converts symptoms into machine-learning-ready feature vectors.
+- **Multiple ML Models:** Uses four machine-learning algorithms for disease prediction.
+- **Disease Information:** Displays general information about predicted diseases.
+- **Safety Guidance:** Provides guidance for selected serious symptoms.
 
-The report's example configuration refers to the dataset path:
-../../frontend/data/dataset.csv
-Make sure the dataset and any required supporting resources are present
-at the paths configured in your local project. Do not upload private or
-sensitive health information to a public repository.
-Installation and Usage
-The report identifies the required Python libraries, but does not
-specify a single definitive application entry-point filename or a
-complete repository directory listing. Adjust the commands below to
-match the files in your project.
-1. Clone the repository
-git clone <your-repository-url>
-cd <your-project-folder>
-2. Create and activate a virtual environment
+## 🧠 Machine Learning Algorithms
+
+The project implements and compares four machine-learning algorithms:
+
+1. **Random Forest Classifier**
+2. **XGBoost Classifier**
+3. **K-Nearest Neighbors (KNN)**
+4. **Decision Tree Classifier**
+
+The models are evaluated using:
+- Accuracy
+- Precision
+- Recall
+- F1-Score
+- Five-fold Stratified Cross-Validation
+
+## 🛠️ Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Python | Core programming language |
+| Streamlit | Web application interface |
+| Scikit-learn | Machine learning algorithms |
+| XGBoost | Gradient boosting classifier |
+| Pandas | Data manipulation |
+| NumPy | Numerical operations |
+| Joblib | Model serialization |
+| Plotly | Data visualization |
+| Matplotlib | Visualization |
+
+## ⚙️ System Workflow
+
+1. **User Input:** The user enters symptoms through natural-language text or manual selection.
+2. **NLP Processing:** The system extracts recognized symptoms and maps alternative phrases to standardized symptom names.
+3. **Preprocessing:** Symptoms are cleaned, normalized, and converted into multi-hot encoded features.
+4. **Model Prediction:** The processed features are passed to the trained machine-learning models.
+5. **Result Generation:** The application displays preliminary disease predictions and relevant general information.
+6. **Safety Guidance:** Additional guidance is displayed for selected serious symptoms.
+
+## 📂 Dataset
+
+The project uses a CSV-based dataset containing disease labels and associated symptoms.
+
+- Target column: `Disease`
+- Symptom columns: `Symptom_1` to `Symptom_17`
+
+The dataset is preprocessed by normalizing symptom names and encoding disease labels before model training.
+
+The project also uses a separate disease-description resource to display general information.
+
+## 💻 Installation and Setup
+
+### 1. Clone the Repository
+
+```bash
+git clone <YOUR_GITHUB_REPOSITORY_URL>
+```
+
+### 2. Navigate to the Project Directory
+
+```bash
+cd <YOUR_PROJECT_FOLDER>
+```
+
+### 3. Create a Virtual Environment
+
+```bash
 python -m venv venv
-Windows (PowerShell):
-.\venv\Scripts\Activate.ps1
-macOS / Linux:
+```
+
+### 4. Activate the Virtual Environment
+
+**Windows:**
+
+```bash
+venv\Scripts\activate
+```
+
+**Linux / macOS:**
+
+```bash
 source venv/bin/activate
-3. Install dependencies
+```
+
+### 5. Install Dependencies
+
+```bash
 pip install streamlit pandas numpy scikit-learn xgboost joblib plotly matplotlib
-4. Configure project files
-Place the dataset, disease-description resource, trained model files,
-and preprocessing artifacts in the locations expected by your project
-configuration. The model and preprocessing artifacts must correspond to
-the same feature definitions used by the application.
-5. Run the Streamlit application
-Replace app.py with the actual Streamlit entry-point filename in your
-repository:
+```
+
+### 6. Run the Application
+
+```bash
 streamlit run app.py
-Evaluation Notes
-The project report records the metrics available in its stored
-model_results.json evaluation artifact. Those values are tied to the
-dataset revision used to produce that artifact. The report also notes
-differences between dataset versions and the absence of independent
-external validation.
+```
 
-For that reason, the recorded scores should be treated as historical,
-dataset-specific project results---not as evidence of clinical accuracy
-or real-world reliability. Reproduce the evaluation with the exact
-dataset and artifacts before reporting performance.
-Limitations
-- Results depend on the quality, coverage, and representativeness of
-  the available symptom-disease dataset.
-- Independent external validation and prospective clinical validation
-  have not been completed.
-- NLP processing is rule-based and only recognizes supported phrases
-  and aliases.
-- Handling of incomplete and overlapping symptoms remains limited.
-- Formal explainability and calibrated uncertainty estimation are not
-  fully implemented.
-- Stored evaluation results may relate to an earlier dataset revision.
-- The system must not be treated as a medical diagnosis.
-Future Enhancements
-- Train and validate using larger, multi-source datasets.
-- Perform external and cross-population validation.
-- Improve symptom-language processing while retaining safety controls.
-- Handle incomplete and overlapping symptoms more robustly.
-- Add explainability methods such as SHAP or LIME.
-- Introduce calibrated uncertainty estimates and low-confidence flags.
-- Strengthen privacy-preserving data handling.
-- Consider mobile deployment after appropriate validation.
-Responsible Use
-This application is intended for educational and experimental use, such
-as exploring symptom-intake interfaces and comparing machine-learning
-approaches. Any real-world clinical use would require independent
-validation, clinical expert review, privacy safeguards, regulatory
-assessment, and other appropriate evaluation.
+Replace `app.py` with the actual Streamlit entry-point filename if it is different in your repository.
 
-If someone is experiencing severe or rapidly worsening symptoms, they
-should seek timely help from a qualified healthcare professional or
-local emergency service rather than relying on this application.
-Acknowledgement
-This project was developed as an academic study of symptom-based machine
-learning, natural-language symptom handling, comparative model
-evaluation, and web-based presentation.
+## 📊 Model Evaluation
+
+The project report documents evaluation results from the available `model_results.json` artifact.
+
+The recorded results include high scores across the four models. However, these results are specific to the dataset version used during evaluation and have not been independently validated on external clinical datasets.
+
+Therefore, these scores should not be interpreted as evidence of real-world medical accuracy.
+
+## 🔮 Future Enhancements
+
+- Improve natural-language symptom processing.
+- Integrate larger and more diverse datasets.
+- Add SHAP or LIME for model explainability.
+- Introduce uncertainty estimation and confidence indicators.
+- Improve handling of incomplete and overlapping symptoms.
+- Strengthen privacy and data security.
+- Explore mobile application deployment.
+- Perform independent external and clinical validation.
+
+## ⚠️ Limitations
+
+- Predictions depend on the quality and coverage of the training dataset.
+- NLP processing is rule-based and supports recognized phrases and aliases.
+- Independent external clinical validation has not been completed.
+- Model explainability and uncertainty estimation are not fully implemented.
+- The system is an academic prototype and must not be used as a substitute for professional medical diagnosis.
+
+## 👩‍💻 Project Purpose
+
+This project demonstrates the integration of Natural Language Processing, machine learning, feature engineering, and Streamlit to develop a symptom-based multiple disease prediction prototype.
+
+It provides an academic foundation for exploring machine-learning-based healthcare applications and responsible disease prediction systems.
+
+---
+
+**Developed as an academic project using Python, Machine Learning, NLP, and Streamlit.**
